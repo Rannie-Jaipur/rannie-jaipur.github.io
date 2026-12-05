@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - DiamondPlay</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body {
+  background: #001a4d;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25) 0%, transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(0,191,255,0.4) 0%, transparent 35%),
+    linear-gradient(135deg, #001a4d 0%, #0033a0 30%, #0066ff 55%, #00bfff 80%, #001a4d 100%);
+  background-attachment: fixed;
+  color:#fff; padding:20px; min-height:100vh;
+}
+header { display:flex; justify-content:space-between; align-items:center; }
+.logo { font-size:22px; font-weight:bold; text-shadow:0 0 15px #00bfff; }
+.logo span { color:#FFD700; }
+h1 { text-align:center; margin:20px 0 5px; font-size:28px; text-shadow:0 0 20px #00bfff; }
+h1 span { color:#FFD700; }
+p { text-align:center; color:#e0f0ff; font-size:14px; margin-bottom:20px; }
+.box { background: rgba(255,255,255,0.95); color:#001a4d; border:2px solid #FFD700; border-radius:20px; padding:20px; margin:15px auto; max-width:500px; box-shadow:0 0 25px rgba(255,215,0,0.5); }
+.box h2 { color:#0033a0; margin-bottom:15px; }
+label { display:block; font-size:13px; margin:12px 0 5px; color:#0033a0; font-weight:bold; }
+input { width:100%; padding:12px; border-radius:10px; border:2px solid #00bfff; font-size:14px; }
+.btn { width:100%; background:linear-gradient(90deg,#FFD700,#FFA500); color:#001a4d; padding:15px; border:none; border-radius:25px; font-weight:bold; font-size:17px; margin-top:20px; cursor:pointer; box-shadow:0 0 20px #FFD700; }
+.stat { display:flex; justify-content:space-between; background:#e0f0ff; padding:12px; border-radius:10px; margin:10px 0; }
+.stat b { color:#0033a0; }
+.admin-bank { background:linear-gradient(135deg,#FFD700,#FFA500); padding:15px; border-radius:12px; text-align:center; border:2px solid #fff; margin-top:15px; }
+.admin-bank b { font-size:18px; color:#001a4d; }
+.hidden { display:none; }
+table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+th, td { border:1px solid #ccc; padding:8px; text-align:left; }
+th { background:#0033a0; color:#fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">💎 <span>Diamond</span>Play</div>
+  <a href="index.html" style="color:#fff; text-decoration:none; background:rgba(255,255,255,0.2); padding:8px 14px; border-radius:20px; font-size:14px;">← Home</a>
+</header>
+
+<h1>Admin <span>👑</span></h1>
+<p>Private - Only Owner. Do NOT share this link.</p>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+  <h2>1. Admin Login 🔐</h2>
+  <label>Admin Email</label>
+  <input type="email" id="adminEmail" placeholder="diamondplaymusic26@gmail.com">
+  <label>Admin Password</label>
+  <input type="password" id="adminPass" placeholder="Create strong password">
+  <button class="btn" onclick="loginAdmin()">Login As Admin</button>
+  <p style="color:#555; font-size:12px; margin-top:10px; text-align:left;">This login na for you only. Artists no go use this page. For now, any email/password go enter - later we go lock am with real password for Phase 4.</p>
+</div>
+
+<!-- DASHBOARD - HIDDEN UNTIL LOGIN -->
+<div class="box hidden" id="dashBox">
+  <h2>2. Admin Dashboard 💎</h2>
+  <p style="text-align:left; color:#333;">Welcome Boss! This na where you go control everything.</p>
+
+  <div class="stat"><span>Total Songs Uploaded</span><b>0</b></div>
+  <div class="stat"><span>Total Artists</span><b>0</b></div>
+  <div class="stat"><span>Total Sales</span><b>$0.00</b></div>
+  <div class="stat"><span>Your Admin Earnings ( $0.50 per song )</span><b style="color:green;">$0.00</b></div>
+  <div class="stat"><span>Artist Earnings ( $1.00 per song )</span><b>$0.00</b></div>
+
+  <div class="admin-bank">
+    <div style="font-size:13px;">YOUR ADMIN BANK - PRIVATE</div>
+    <b>OPay Online Banking</b><br>
+    <b>Account: 8073***1112</b><br>
+    <small style="color:#001a4d;">Full number dey only for Paystack Dashboard. Not for coding.</small>
+  </div>
+
+  <h2 style="margin-top:20px;">3. Approve / Reject Songs</h2>
+  <table>
+    <tr><th>Artist</th><th>Song</th><th>KYC</th><th>Action</th></tr>
+    <tr><td>No song yet</td><td>-</td><td>-</td><td>Waiting...</td></tr>
+  </table>
+
+  <h2 style="margin-top:20px;">4. Messages From Artists</h2>
+  <p style="text-align:left; color:#333; font-size:13px;">All uploads go come to your email: <b>diamondplaymusic26@gmail.com</b><br>Check email to approve, then pay artist from Paystack.</p>
+
+  <button class="btn" onclick="logoutAdmin()">Logout</button>
+</div>
+
+<script>
+function loginAdmin(){
+  var e = document.getElementById('adminEmail').value;
+  var p = document.getElementById('adminPass').value;
+  if(e==="" || p===""){ alert("Put email and password"); return; }
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('dashBox').classList.remove('hidden');
+  alert("Welcome Boss! Admin Dashboard Open 👑");
+}
+function logoutAdmin(){
+  document.getElementById('dashBox').classList.add('hidden');
+  document.getElementById('loginBox').style.display='block';
+}
+</script>
+
+</body>
+</html>
