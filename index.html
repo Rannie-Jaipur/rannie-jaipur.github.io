@@ -3,72 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DiamondPlay - Global. Borderless. For Everyone.</title>
+<title>Upload Music - DiamondPlay</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body { background:#000; color:#fff; text-align:center; }
-header { display:flex; justify-content:space-between; align-items:center; padding:15px 20px; }
+body { background:#000; color:#fff; padding:20px; }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
 .logo { font-size:22px; font-weight:bold; }
 .logo span { color:#FFD700; }
-nav a { color:#fff; text-decoration:none; margin:0 10px; font-size:14px; }
-.btn { background:#FFD700; color:#000; padding:10px 18px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px; }
-.btn-red { background:#FF0000; color:#fff; padding:10px 18px; border-radius:25px; text-decoration:none; font-weight:bold; display:inline-block; margin:5px; }
-.hero { padding:60px 20px; }
-.hero h1 { font-size:38px; line-height:1.2; }
-.hero h1 span { color:#FFD700; }
-.hero p { color:#ccc; margin:20px 0; font-size:16px; }
-.section { padding:40px 20px; }
-.card { background:#111; border:1px solid #333; border-radius:15px; padding:20px; margin:10px auto; max-width:400px; }
-.youtube-box { background:#1a0000; border:1px solid #FF0000; border-radius:15px; padding:25px; margin:20px auto; max-width:500px; }
-footer { padding:30px 20px; border-top:1px solid #333; color:#aaa; font-size:14px; }
-footer a { color:#fff; text-decoration:none; margin:0 8px; }
+header a { color:#fff; text-decoration:none; font-size:14px; }
+h1 { font-size:28px; text-align:center; }
+h1 span { color:#FFD700; }
+p { color:#ccc; text-align:center; margin:10px 0 20px; font-size:14px; }
+.box { background:#111; border:1px solid #333; border-radius:15px; padding:20px; margin:15px auto; max-width:500px; }
+.box h2 { font-size:18px; margin-bottom:15px; color:#FFD700; }
+label { display:block; text-align:left; font-size:13px; margin:12px 0 5px; color:#ccc; }
+input, select, textarea { width:100%; padding:12px; border-radius:10px; border:1px solid #333; background:#000; color:#fff; font-size:14px; }
+.check { display:flex; gap:10px; align-items:flex-start; text-align:left; margin-top:15px; background:#1a0000; padding:12px; border-radius:10px; border:1px solid #FF0000; }
+.check input { width:20px; margin-top:2px; }
+.check span { font-size:13px; line-height:1.4; }
+.btn { width:100%; background:#FFD700; color:#000; padding:14px; border:none; border-radius:25px; font-weight:bold; font-size:16px; margin-top:20px; cursor:pointer; }
+.btn-red { display:block; text-align:center; background:#FF0000; color:#fff; padding:12px; border-radius:25px; text-decoration:none; font-weight:bold; margin-top:10px; }
+small { color:#888; font-size:12px; }
+.warning { background:#1a0000; border:1px solid #FF0000; padding:12px; border-radius:10px; font-size:13px; text-align:left; line-height:1.5; margin-top:10px; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">💎 <span>Diamond</span>Play</div>
-  <nav>
-    <a href="#music">Music</a>
-    <a href="#artists">Artists</a>
-    <a href="https://youtube.com/@DiamondPlay-m6o" target="_blank">YouTube</a>
-  </nav>
+  <a href="index.html">← Home</a>
 </header>
 
-<div class="hero">
-  <h1>Global. Borderless.<br><span>For Everyone.</span></h1>
-  <p>Download Music Directly - Pay with All Currencies</p>
-  <a class="btn" href="#music">🎵 Explore Music</a>
-  <a class="btn-red" href="https://youtube.com/@DiamondPlay-m6o" target="_blank">▶️ Watch on YouTube</a>
-  <p style="margin-top:15px; font-size:13px;">Subscribe: @DiamondPlay-m6o</p>
+<h1>Upload Your Music <span>💎</span></h1>
+<p>Global. Borderless. For Everyone.<br>We protect real owners. No stolen music.</p>
+
+<form action="https://formsubmit.co/diamondplaymusic26@gmail.com" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="New Music Upload + KYC - DiamondPlay">
+<input type="hidden" name="_captcha" value="false">
+
+<div class="box">
+  <h2>🔐 1. Create Your Account</h2>
+  <label>Artist / Stage Name *</label>
+  <input type="text" name="Artist Name" placeholder="e.g. Davido" required>
+  <label>Email *</label>
+  <input type="email" name="Email" placeholder="you@gmail.com" required>
+  <label>Create Password *</label>
+  <input type="password" name="Password" placeholder="Create strong password" minlength="8" required>
+  <label>Confirm Password *</label>
+  <input type="password" name="Confirm Password" placeholder="Type password again" minlength="8" required>
+  <small>Keep your password safe. Only you fit login and manage your music.</small>
 </div>
 
-<div class="section" id="music">
-  <h2>Why DiamondPlay?</h2>
-  <div class="card">🎵 <b>For Fans</b><br>Discover & download your favourite music.</div>
-  <div class="card">🎤 <b>For Artists</b><br>Upload your music FREE and reach the world.</div>
-  <div class="card">💰 <b>Pay Anyhow</b><br>Naira, Crypto, USD - All Currencies Accepted.</div>
+<div class="box">
+  <h2>🎵 2. Song Details</h2>
+  <label>Song Title *</label>
+  <input type="text" name="Song Title" placeholder="e.g. Feel" required>
+  <label>Genre *</label>
+  <select name="Genre" required>
+    <option value="">Select Genre</option>
+    <option>Afrobeats</option>
+    <option>Amapiano</option>
+    <option>Hip Hop</option>
+    <option>Gospel</option>
+    <option>R&B</option>
+    <option>Pop</option>
+    <option>Other</option>
+  </select>
+  <label>Song Price (All Currencies) *</label>
+  <select name="Price" required>
+    <option value="">Select Price</option>
+    <option>Free</option>
+    <option>₦500 / $1</option>
+    <option>₦1000 / $2</option>
+    <option>₦2000 / $4</option>
+  </select>
+  <label>Upload Cover Art *</label>
+  <input type="file" name="Cover Art" accept="image/*" required>
+  <label>Upload Song (MP3) *</label>
+  <input type="file" name="Song File" accept="audio/*" required>
 </div>
 
-<div class="section">
-  <div class="youtube-box">
-    <h2>▶️ Follow Us on YouTube</h2>
-    <p style="margin:15px 0; color:#ccc;">Learn how to upload, how to do KYC, and see new artists every week.</p>
-    <a class="btn-red" href="https://youtube.com/@DiamondPlay-m6o" target="_blank">Subscribe on YouTube - @DiamondPlay-m6o</a>
-    <p style="margin-top:15px; font-size:13px;">https://youtube.com/@DiamondPlay-m6o</p>
+<div class="box">
+  <h2>🪪 3. Identification - KYC (MUST)</h2>
+  <p style="text-align:left; margin:0 0 10px;">Before you upload, you must prove who you are.</p>
+  <label>Full Real Name (As on ID) *</label>
+  <input type="text" name="Real Name" placeholder="As on your ID" required>
+  <label>WhatsApp Number *</label>
+  <input type="text" name="WhatsApp" placeholder="+234..." required>
+  <label>ID Type *</label>
+  <select name="ID Type" required>
+    <option value="">Select ID</option>
+    <option>NIN</option>
+    <option>Passport</option>
+    <option>Driver's License</option>
+    <option>Voter's Card</option>
+  </select>
+  <label>ID Number *</label>
+  <input type="text" name="ID Number" placeholder="Your ID Number" required>
+  <label>Upload ID Photo (Front) *</label>
+  <input type="file" name="ID Photo" accept="image/*" required>
+  <label>Upload Selfie Holding Your ID *</label>
+  <input type="file" name="Selfie Holding ID" accept="image/*" required>
+  <small>Your face must match your ID. If e no match, we go reject am.</small>
+</div>
+
+<div class="box">
+  <h2>©️ 4. Copyright Proof - No Stolen Music</h2>
+  <label>Who Wrote / Produced This Song? *</label>
+  <input type="text" name="Writer Producer" placeholder="e.g. I wrote it, Prod. by Sarz" required>
+  <label>Upload Proof of Ownership *</label>
+  <input type="file" name="Proof of Ownership" accept="image/*,video/*,audio/*,.pdf" required>
+  <small>Upload ONE of these: Studio receipt, Video of you recording, Project file screenshot, Or contract with producer.</small>
+  
+  <div class="check">
+    <input type="checkbox" name="Copyright Declaration" value="Yes - I own this music" required>
+    <span><b>I DECLARE:</b> This music na my own. I no steal am from another person. I understand say if DiamondPlay find out say na stolen music, my account go block and my money go hold.</span>
+  </div>
+  <div class="check">
+    <input type="checkbox" name="Agree Terms" value="Yes" required>
+    <span>I agree to DiamondPlay Terms. I know say DiamondPlay fit remove my song if person report copyright.</span>
+  </div>
+
+  <div class="warning">
+    ⚠️ <b>WARNING:</b> If you upload another person music, we go:<br>
+    1. Remove your song immediately<br>
+    2. Block your account + password<br>
+    3. Report you with your ID to the real owner
   </div>
 </div>
 
-<footer>
-  <p>💎 <b>DiamondPlay</b> - Global. Borderless. For Everyone.</p>
-  <br>
-  <a href="https://youtube.com/@DiamondPlay-m6o" target="_blank">▶️ YouTube</a> |
-  <a href="mailto:diamondplaymusic26@gmail.com">📧 Email</a> |
-  <a href="https://wa.me/2349075977872" target="_blank">📱 WhatsApp</a>
-  <br><br>
-  <p>© 2026 DiamondPlay. All rights reserved.</p>
-</footer>
+<div class="box">
+  <h2>💰 5. How You Want Your Money?</h2>
+  <label>Bank Name / Crypto Wallet</label>
+  <input type="text" name="Payout" placeholder="e.g. GTBank - 0123456789 or USDT Wallet">
+</div>
+
+<button class="btn" type="submit">🚀 Submit Music + ID + Copyright Proof</button>
+<a class="btn-red" href="https://youtube.com/@DiamondPlay-m6o" target="_blank">▶️ Watch How To Upload on YouTube</a>
+</form>
 
 </body>
 </html>
-
