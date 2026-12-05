@@ -6,25 +6,36 @@
 <title>Upload Music - DiamondPlay</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body { background:#000; color:#fff; padding:20px; }
+body {
+  background: #001a4d;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25) 0%, transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(0,191,255,0.4) 0%, transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(0,102,255,0.5) 0%, transparent 40%),
+    linear-gradient(135deg, #001a4d 0%, #0033a0 30%, #0066ff 55%, #00bfff 80%, #001a4d 100%);
+  background-attachment: fixed;
+  color:#fff; padding:20px; min-height:100vh;
+}
 header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
-.logo { font-size:22px; font-weight:bold; }
+.logo { font-size:22px; font-weight:bold; text-shadow:0 0 15px #00bfff; }
 .logo span { color:#FFD700; }
-header a { color:#fff; text-decoration:none; font-size:14px; }
-h1 { font-size:28px; text-align:center; }
+header a { color:#fff; text-decoration:none; font-size:14px; background:rgba(255,255,255,0.2); padding:8px 14px; border-radius:20px; }
+h1 { font-size:28px; text-align:center; text-shadow:0 0 20px #00bfff; }
 h1 span { color:#FFD700; }
-p { color:#ccc; text-align:center; margin:10px 0 20px; font-size:14px; }
-.box { background:#111; border:1px solid #333; border-radius:15px; padding:20px; margin:15px auto; max-width:500px; }
-.box h2 { font-size:18px; margin-bottom:15px; color:#FFD700; }
-label { display:block; text-align:left; font-size:13px; margin:12px 0 5px; color:#ccc; }
-input, select, textarea { width:100%; padding:12px; border-radius:10px; border:1px solid #333; background:#000; color:#fff; font-size:14px; }
-.check { display:flex; gap:10px; align-items:flex-start; text-align:left; margin-top:15px; background:#1a0000; padding:12px; border-radius:10px; border:1px solid #FF0000; }
+p { color:#e0f0ff; text-align:center; margin:10px 0 20px; font-size:14px; }
+.box { background: rgba(255,255,255,0.95); color:#001a4d; border:2px solid #00bfff; border-radius:20px; padding:20px; margin:15px auto; max-width:500px; box-shadow:0 0 25px rgba(0,191,255,0.6), 0 10px 30px rgba(0,0,0,0.4); }
+.box h2 { font-size:18px; margin-bottom:15px; color:#0033a0; }
+.box p { color:#333; text-align:left; }
+label { display:block; text-align:left; font-size:13px; margin:12px 0 5px; color:#0033a0; font-weight:bold; }
+input, select, textarea { width:100%; padding:12px; border-radius:10px; border:2px solid #00bfff; background:#fff; color:#001a4d; font-size:14px; }
+.check { display:flex; gap:10px; align-items:flex-start; text-align:left; margin-top:15px; background:#ffe6e6; padding:12px; border-radius:10px; border:1px solid #FF0000; }
 .check input { width:20px; margin-top:2px; }
-.check span { font-size:13px; line-height:1.4; }
-.btn { width:100%; background:#FFD700; color:#000; padding:14px; border:none; border-radius:25px; font-weight:bold; font-size:16px; margin-top:20px; cursor:pointer; }
-.btn-red { display:block; text-align:center; background:#FF0000; color:#fff; padding:12px; border-radius:25px; text-decoration:none; font-weight:bold; margin-top:10px; }
-small { color:#888; font-size:12px; }
-.warning { background:#1a0000; border:1px solid #FF0000; padding:12px; border-radius:10px; font-size:13px; text-align:left; line-height:1.5; margin-top:10px; }
+.check span { font-size:13px; line-height:1.4; color:#000; }
+.btn { width:100%; background:linear-gradient(90deg,#FFD700,#FFA500); color:#001a4d; padding:15px; border:none; border-radius:25px; font-weight:bold; font-size:17px; margin-top:20px; cursor:pointer; box-shadow:0 0 20px #FFD700; }
+small { color:#555; font-size:12px; }
+.price-box { background:linear-gradient(135deg,#FFD700,#FFA500); color:#001a4d; padding:15px; border-radius:12px; text-align:center; margin-top:10px; border:2px solid #fff; }
+.price-box b { font-size:20px; }
+.warning { background:#ffe6e6; border:1px solid #FF0000; padding:12px; border-radius:10px; font-size:13px; text-align:left; line-height:1.5; margin-top:10px; color:#000; }
 </style>
 </head>
 <body>
@@ -35,29 +46,89 @@ small { color:#888; font-size:12px; }
 </header>
 
 <h1>Upload Your Music <span>💎</span></h1>
-<p>Global. Borderless. For Everyone.<br>We protect real owners. No stolen music.</p>
+<p>Global. Borderless. For Everyone.<br>Price FIXED - $1.50. No option.</p>
 
 <form action="https://formsubmit.co/diamondplaymusic26@gmail.com" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="_subject" value="New Music Upload + KYC - DiamondPlay">
 <input type="hidden" name="_captcha" value="false">
 
+<!-- 1. CREATE ACCOUNT FIRST -->
 <div class="box">
-  <h2>🔐 1. Create Your Account</h2>
+  <h2>1. Create Your Account 💎</h2>
   <label>Artist / Stage Name *</label>
-  <input type="text" name="Artist Name" placeholder="e.g. Davido" required>
+  <input type="text" name="Artist Name" required>
   <label>Email *</label>
-  <input type="email" name="Email" placeholder="you@gmail.com" required>
+  <input type="email" name="Email" required>
   <label>Create Password *</label>
-  <input type="password" name="Password" placeholder="Create strong password" minlength="8" required>
+  <input type="password" name="Password" minlength="8" required>
   <label>Confirm Password *</label>
-  <input type="password" name="Confirm Password" placeholder="Type password again" minlength="8" required>
-  <small>Keep your password safe. Only you fit login and manage your music.</small>
+  <input type="password" name="Confirm Password" minlength="8" required>
 </div>
 
+<!-- 2. KYC RIGHT AFTER CREATION -->
 <div class="box">
-  <h2>🎵 2. Song Details</h2>
+  <h2>2. KYC - Right After Account 🪪</h2>
+  <p>Your ID go decide your currency and your bank.</p>
+  <label>Full Real Name (As on ID) *</label>
+  <input type="text" name="Real Name" required>
+  <label>Country From Your ID *</label>
+  <select name="Country" id="country" onchange="updateCurrency()" required>
+    <option value="">Select Country From Your ID</option>
+    <option value="Nigeria">Nigeria</option>
+    <option value="Ghana">Ghana</option>
+    <option value="Kenya">Kenya</option>
+    <option value="Sierra Leone">Sierra Leone</option>
+    <option value="Liberia">Liberia</option>
+    <option value="USA">USA / America</option>
+    <option value="UK">UK</option>
+    <option value="South Africa">South Africa</option>
+    <option value="Other">Other Country</option>
+  </select>
+  <label>ID Type *</label>
+  <select name="ID Type" required>
+    <option value="">Select ID</option>
+    <option>NIN</option>
+    <option>Passport</option>
+    <option>Driver's License</option>
+    <option>Voter's Card</option>
+  </select>
+  <label>ID Number *</label>
+  <input type="text" name="ID Number" required>
+  <label>Upload ID Photo *</label>
+  <input type="file" name="ID Photo" accept="image/*" required>
+  <label>Upload Selfie Holding Your ID *</label>
+  <input type="file" name="Selfie Holding ID" accept="image/*" required>
+  <label>WhatsApp Number *</label>
+  <input type="text" name="WhatsApp" placeholder="+234..." required>
+
+  <h2 style="margin-top:20px;">🏦 Your Bank Detail - For Your $1</h2>
+  <label>Bank / Wallet Name *</label>
+  <input type="text" name="Artist Bank Name" placeholder="e.g. GTBank / MTN MoMo / M-Pesa" required>
+  <label>Account Name *</label>
+  <input type="text" name="Artist Account Name" placeholder="Must be same as ID name" required>
+  <label>Account Number / MoMo Number *</label>
+  <input type="text" name="Artist Account Number" required>
+  <label>Bank Country *</label>
+  <select name="Artist Bank Country" required>
+    <option value="">Must match your ID country</option>
+    <option>Nigeria</option>
+    <option>Ghana</option>
+    <option>Kenya</option>
+    <option>Sierra Leone</option>
+    <option>Liberia</option>
+    <option>USA</option>
+    <option>UK</option>
+    <option>South Africa</option>
+    <option>Other</option>
+  </select>
+  <small>⚠️ If bank name no match ID name, we no go pay you.</small>
+</div>
+
+<!-- 3. SONG DETAILS AFTER KYC -->
+<div class="box">
+  <h2>3. Song Details 🎵</h2>
   <label>Song Title *</label>
-  <input type="text" name="Song Title" placeholder="e.g. Feel" required>
+  <input type="text" name="Song Title" required>
   <label>Genre *</label>
   <select name="Genre" required>
     <option value="">Select Genre</option>
@@ -69,78 +140,57 @@ small { color:#888; font-size:12px; }
     <option>Pop</option>
     <option>Other</option>
   </select>
-  <label>Song Price (All Currencies) *</label>
-  <select name="Price" required>
-    <option value="">Select Price</option>
-    <option>Free</option>
-    <option>₦500 / $1</option>
-    <option>₦1000 / $2</option>
-    <option>₦2000 / $4</option>
-  </select>
   <label>Upload Cover Art *</label>
   <input type="file" name="Cover Art" accept="image/*" required>
   <label>Upload Song (MP3) *</label>
   <input type="file" name="Song File" accept="audio/*" required>
+
+  <h2 style="margin-top:20px;">💰 4. Price - AUTOMATIC From Your KYC</h2>
+  <div class="price-box" id="priceBox">
+    <span>Your KYC country go show your price here ☝️<br>Select country for KYC first</span>
+  </div>
+  <input type="hidden" name="Fixed Price" id="fixedPrice" value="$1.50">
+  <small>Fixed Price = $1.50 worldwide. $1 → Artist, $0.50 → Admin. No option.</small>
 </div>
 
+<!-- 5. COPYRIGHT LAST -->
 <div class="box">
-  <h2>🪪 3. Identification - KYC (MUST)</h2>
-  <p style="text-align:left; margin:0 0 10px;">Before you upload, you must prove who you are.</p>
-  <label>Full Real Name (As on ID) *</label>
-  <input type="text" name="Real Name" placeholder="As on your ID" required>
-  <label>WhatsApp Number *</label>
-  <input type="text" name="WhatsApp" placeholder="+234..." required>
-  <label>ID Type *</label>
-  <select name="ID Type" required>
-    <option value="">Select ID</option>
-    <option>NIN</option>
-    <option>Passport</option>
-    <option>Driver's License</option>
-    <option>Voter's Card</option>
-  </select>
-  <label>ID Number *</label>
-  <input type="text" name="ID Number" placeholder="Your ID Number" required>
-  <label>Upload ID Photo (Front) *</label>
-  <input type="file" name="ID Photo" accept="image/*" required>
-  <label>Upload Selfie Holding Your ID *</label>
-  <input type="file" name="Selfie Holding ID" accept="image/*" required>
-  <small>Your face must match your ID. If e no match, we go reject am.</small>
-</div>
-
-<div class="box">
-  <h2>©️ 4. Copyright Proof - No Stolen Music</h2>
+  <h2>5. Copyright Proof ©️</h2>
   <label>Who Wrote / Produced This Song? *</label>
-  <input type="text" name="Writer Producer" placeholder="e.g. I wrote it, Prod. by Sarz" required>
+  <input type="text" name="Writer Producer" required>
   <label>Upload Proof of Ownership *</label>
   <input type="file" name="Proof of Ownership" accept="image/*,video/*,audio/*,.pdf" required>
-  <small>Upload ONE of these: Studio receipt, Video of you recording, Project file screenshot, Or contract with producer.</small>
-  
+  <small>Studio receipt, Video of you recording, Project file screenshot.</small>
   <div class="check">
-    <input type="checkbox" name="Copyright Declaration" value="Yes - I own this music" required>
-    <span><b>I DECLARE:</b> This music na my own. I no steal am from another person. I understand say if DiamondPlay find out say na stolen music, my account go block and my money go hold.</span>
+    <input type="checkbox" required>
+    <span><b>I DECLARE:</b> This music na my own. I no steal am. If na stolen music, block my account and hold my money.</span>
   </div>
-  <div class="check">
-    <input type="checkbox" name="Agree Terms" value="Yes" required>
-    <span>I agree to DiamondPlay Terms. I know say DiamondPlay fit remove my song if person report copyright.</span>
-  </div>
-
   <div class="warning">
-    ⚠️ <b>WARNING:</b> If you upload another person music, we go:<br>
-    1. Remove your song immediately<br>
-    2. Block your account + password<br>
-    3. Report you with your ID to the real owner
+    ⚠️ <b>WARNING:</b> If you upload another person music, we go remove song, block account, report you with your ID.
   </div>
 </div>
 
-<div class="box">
-  <h2>💰 5. How You Want Your Money?</h2>
-  <label>Bank Name / Crypto Wallet</label>
-  <input type="text" name="Payout" placeholder="e.g. GTBank - 0123456789 or USDT Wallet">
-</div>
-
-<button class="btn" type="submit">🚀 Submit Music + ID + Copyright Proof</button>
-<a class="btn-red" href="https://youtube.com/@DiamondPlay-m6o" target="_blank">▶️ Watch How To Upload on YouTube</a>
+<button class="btn" type="submit">🚀 Submit Music + KYC</button>
 </form>
+
+<script>
+function updateCurrency() {
+  var c = document.getElementById('country').value;
+  var box = document.getElementById('priceBox');
+  var map = {
+    'Nigeria': 'Price: ₦2,250 Naira<br><b>$1.00 → Artist &nbsp;|&nbsp; $0.50 → Admin</b><br><small>Fan pays ₦2,250 in Nigeria</small>',
+    'Ghana': 'Price: GH₵ 18 Cedis<br><b>$1.00 → Artist &nbsp;|&nbsp; $0.50 → Admin</b><br><small>Fan pays GH₵18 in Ghana</small>',
+    'Kenya': 'Price: KSh 195 Shillings<br><b>$1.00 → Artist &nbsp;|&nbsp; $0.50 → Admin</b><br><small>Fan pays KSh 195 in Kenya</small>',
+    'Sierra Leone': 'Price: Le 34 Leones<br><b>$1.00 → Artist &nbsp;|&nbsp; $0.50 → Admin</b><br><small>Fan pays Le 34 in Sierra Leone</small>',
+    'Liberia': 'Price: $1.50 Dollars<br><b>$1.00 → Artist &nbsp;|&nbsp; $0.50 → Admin</b><br><small>Liberia uses Dollars</small>',
+    'USA': 'Price: $1.50 Dollars<br><b>$1.00 → Artist &nbsp;|&nbsp; $0.50 → Admin</b><br><small>America uses Dollars</small>',
+    'UK': 'Price: £1.20 Pounds<br><b>$1.00 → Artist &nbsp;|&nbsp; $0.50 → Admin</b><br><small>Fan pays £1.20 in UK</small>',
+    'South Africa': 'Price: R27 Rand<br><b>$1.00 → Artist &nbsp;|&nbsp; $0.50 → Admin</b><br><small>Fan pays R27 in South Africa</small>',
+    'Other': 'Price: $1.50 Dollars<br><b>$1.00 → Artist &nbsp;|&nbsp; $0.50 → Admin</b><br><small>Fan pays $1.50 in your currency</small>'
+  };
+  if(map[c]){ box.innerHTML = map[c]; document.getElementById('fixedPrice').value = map[c]; }
+}
+</script>
 
 </body>
 </html>
