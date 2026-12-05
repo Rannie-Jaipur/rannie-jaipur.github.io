@@ -3,42 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DiamondPlay - Home of Music, Videos & Entertainment Worldwide</title>
+<title>DiamondPlay - Home of Music</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f0f0f;color:white;text-align:center}
-header{background:linear-gradient(90deg,#ffcc00,#ff0066);padding:60px 20px;color:black}
-header h1{font-size:50px;margin:0}
-header p{font-size:20px}
-.btn{display:inline-block;padding:15px 30px;margin:10px;background:black;color:#ffcc00;text-decoration:none;border-radius:30px;font-weight:bold}
-.section{padding:40px 20px}
-.card{background:#1e1e1e;padding:20px;margin:15px auto;max-width:400px;border-radius:15px}
-.card h3{color:#ffcc00}
-footer{background:#000;padding:20px;font-size:14px;color:#aaa}
-a{color:#ffcc00}
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#0a0a0a; color:white; text-align:center; }
+header { padding:60px 20px 30px; background: linear-gradient(180deg, #1a1a1a, #0a0a0a); }
+.logo { font-size:42px; font-weight:900; letter-spacing:2px; }
+.logo span { color:#ffcc00; }
+.tagline { color:#ccc; margin-top:10px; font-size:16px; }
+.btn { display:inline-block; margin:15px 8px; padding:14px 28px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:15px; }
+.btn-yellow { background:#ffcc00; color:black; }
+.btn-green { background:#25D366; color:white; }
+.btn-outline { border:1px solid #555; color:white; }
+section { padding:35px 20px; max-width:700px; margin:auto; }
+h2 { font-size:26px; margin-bottom:15px; }
+h2 span { color:#ffcc00; }
+.card { background:#1a1a1a; padding:25px; border-radius:15px; margin:15px 0; text-align:left; }
+.card h3 { margin-bottom:8px; }
+.card p { color:#bbb; font-size:14px; line-height:1.6; }
+.socials { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:15px; }
+.socials a { background:#222; color:white; padding:10px 18px; border-radius:20px; text-decoration:none; font-size:14px; }
+.contact-box { background:#1a1a1a; padding:25px; border-radius:15px; text-align:left; }
+.contact-box p { margin:12px 0; font-size:16px; }
+.contact-box a { color:#ffcc00; text-decoration:none; font-weight:bold; }
+.whatsapp-box { background:#25D366; color:white; padding:18px; border-radius:12px; margin-top:15px; font-weight:bold; }
+.whatsapp-box a { color:white; text-decoration:none; font-size:18px; }
+footer { padding:20px; color:#777; font-size:13px; }
 </style>
 </head>
 <body>
+
 <header>
-<h1>💎 DiamondPlay</h1>
-<p>Home of Music, Videos & Entertainment Worldwide</p>
-<a class="btn" href="#music">🎵 Listen Now</a>
-<a class="btn" href="#videos">▶️ Watch Videos</a>
+<div class="logo">💎 DIAMOND<span>PLAY</span></div>
+<p class="tagline">Home of Music, Videos & Entertainment</p>
+<a href="#videos" class="btn btn-yellow">▶ Watch Videos</a>
+<a href="https://wa.me/2349075977872" class="btn btn-green">💬 WhatsApp Me</a>
 </header>
-<div class="section" id="music">
-<h2>🎵 Latest Music</h2>
-<div class="card"><h3>DiamondPlay Anthem</h3><p>Rannie Jaipur - Coming Soon</p><p>🔥 New Music Dropping Soon</p></div>
-<div class="card"><h3>More Hits</h3><p>Stay Tuned - Big Things Coming</p></div>
+
+<section id="videos">
+<h2>Latest <span>Videos</span></h2>
+<div class="card">
+<h3>🎬 Latest Videos Coming Soon</h3>
+<p>New music videos, freestyles and behind-the-scenes from DiamondPlay. Stay tuned!</p>
 </div>
-<div class="section" id="videos">
-<h2>🎬 Latest Videos</h2>
-<div class="card"><h3>Watch on YouTube</h3><p>Subscribe to DiamondPlay on YouTube</p></div>
+<div class="card">
+<h3>🎵 New Music Dropping Soon</h3>
+<p>Follow DiamondPlay on all platforms to be the first to hear it.</p>
 </div>
-<div class="section">
-<h2>📞 Contact DiamondPlay</h2>
-<p>WhatsApp: <a href="https://wa.me/2349075977872">+234 907 597 7872 - Chat Me Now</a></p>
-<p>Location: Nigeria | Worldwide</p>
-<p>Email: diamondplay@gmail.com</p>
+</section>
+
+<section>
+<h2>Follow <span>DiamondPlay</span></h2>
+<div class="socials">
+<a href="#">🎵 TikTok</a>
+<a href="#">▶️ YouTube</a>
+<a href="#">📸 Instagram</a>
+<a href="#">𝕏 X (Twitter)</a>
+<a href="#">📘 Facebook</a>
 </div>
-<footer><p>© 2026 DiamondPlay - All Rights Reserved</p></footer>
+</section>
+
+<section id="contact">
+<h2>Contact <span>DiamondPlay</span></h2>
+<div class="contact-box">
+<p>📧 <strong>Email:</strong> <a href="mailto:diamondplaymusic26@gmail.com">diamondplaymusic26@gmail.com</a></p>
+<p>📍 <strong>Location:</strong> Nigeria | Worldwide</p>
+<p>🎤 <strong>Bookings:</strong> For shows, features & collabs, chat me on WhatsApp or Email.</p>
+</div>
+<div class="whatsapp-box">
+<a href="https://wa.me/2349075977872">💬 WhatsApp: +234 907 597 7872 - Chat Me Now</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 DiamondPlay. All Rights Reserved.</p>
+<p>Made with ❤️ in Nigeria</p>
+</footer>
+
 </body>
 </html>
