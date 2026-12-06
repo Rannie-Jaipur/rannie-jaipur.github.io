@@ -15,6 +15,7 @@
   input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;background:#f5f8ff;color:#000}
   button{width:100%;padding:14px;margin-top:18px;background:#0057FF;color:#fff;font-weight:bold;border:none;border-radius:12px;font-size:16px;cursor:pointer}
   .card{background:#eef3ff;padding:14px;border-radius:12px;margin-top:12px}
+  .kyc-box{background:#fff3cd;border:2px solid #ffaa00;padding:16px;border-radius:12px;margin-top:12px}
   .warning{background:#ffe8e8;border:1px solid #ff5252;padding:14px;border-radius:12px;margin-top:12px}
   .success{background:#e6ffe9;border:1px solid #00a651;padding:14px;border-radius:12px;margin-top:12px;display:none}
   small{color:#666}
@@ -26,7 +27,7 @@
   <h1>💎 DiamondPlay</h1>
   <p class="sub">Artist Account - Everything Listed On One Page</p>
 
-  <!-- 1. CREATE ACCOUNT - ALWAYS VISIBLE -->
+  <!-- 1. CREATE ACCOUNT -->
   <h2>1. Create Account</h2>
   <label>Artist / Stage Name</label>
   <input id="artistName" placeholder="e.g. John Music" />
@@ -38,17 +39,62 @@
   <input id="phone" placeholder="+234..." />
   <label>Country</label>
   <select id="country"></select>
-  <label>Bank Account Name</label>
-  <input id="bankName" placeholder="Your bank account name" />
-  <label>Bank Account Number</label>
-  <input id="bankNumber" placeholder="Account number" />
   <button onclick="createAccount()">Create Account</button>
   <div id="accountMsg"></div>
 
   <hr>
 
-  <!-- 2. UPLOAD SONG - ALWAYS VISIBLE -->
-  <h2>2. Upload Song</h2>
+  <!-- 2. KYC PORTION - THIS IS THE KYC -->
+  <h2>2. KYC Verification</h2>
+  <div class="kyc-box">
+    <b>🔒 KYC - Know Your Customer</b><br>
+    <small>We need this to confirm you are a real person and to pay you. We will not show this to anyone.</small>
+  </div>
+
+  <label>Full Real Name (As On Your ID)</label>
+  <input id="kycFullName" placeholder="Your real full name" />
+
+  <label>Date of Birth</label>
+  <input id="kycDob" type="date" />
+
+  <label>ID Type</label>
+  <select id="kycIdType">
+    <option>National ID Card</option>
+    <option>Passport</option>
+    <option>Driver's License</option>
+    <option>Voter's Card</option>
+  </select>
+
+  <label>ID Number</label>
+  <input id="kycIdNumber" placeholder="Enter ID number" />
+
+  <label>Upload Front of Government ID</label>
+  <input id="kycIdFront" type="file" accept="image/*" />
+
+  <label>Upload Back of Government ID</label>
+  <input id="kycIdBack" type="file" accept="image/*" />
+
+  <label>Upload Selfie Holding Your ID</label>
+  <input id="kycSelfie" type="file" accept="image/*" />
+  <small>Take a photo of yourself holding your ID next to your face.</small>
+
+  <label>Home Address</label>
+  <input id="kycAddress" placeholder="Your home address" />
+
+  <label>Bank Account Name</label>
+  <input id="bankName" placeholder="Your bank account name" />
+  <label>Bank Account Number</label>
+  <input id="bankNumber" placeholder="Account number" />
+  <label>Bank Name</label>
+  <input id="bankBankName" placeholder="e.g. GTBank, Access Bank" />
+
+  <button onclick="submitKYC()">Submit KYC For Verification</button>
+  <div id="kycMsg"></div>
+
+  <hr>
+
+  <!-- 3. UPLOAD SONG -->
+  <h2>3. Upload Song</h2>
   <label>Song Title</label>
   <input id="songTitle" placeholder="Song title" />
   <label>Upload Audio File (MP3 / WAV)</label>
@@ -62,14 +108,11 @@
 
   <hr>
 
-  <!-- 3. COPYRIGHT PROOF - ALWAYS VISIBLE -->
-  <h2>3. Upload Proof of Ownership</h2>
+  <!-- 4. COPYRIGHT PROOF -->
+  <h2>4. Copyright Proof - Upload Proof of Ownership</h2>
   <p>Upload proof that this music belongs to you.</p>
-  <label>Upload Proof File</label>
+  <label>Upload Proof File (Studio receipt, video, project file)</label>
   <input id="proofFile" type="file" />
-  <label>Upload Valid Government ID</label>
-  <input id="idFile" type="file" accept="image/*" />
-  <small>This helps us know this account is real. We will not show this to anyone.</small>
   <div class="warning"><b>WARNING:</b><br>If you upload another person's music, we will remove the song, block your account, and report you with your ID.</div>
   <div class="card">
     <label><input type="checkbox" id="declareCheck" style="width:auto"> I DECLARE: This music is my own. I did not steal it. If it is stolen music, block my account and hold my money.</label>
@@ -79,8 +122,8 @@
 
   <hr>
 
-  <!-- 4. WALLET - ALWAYS VISIBLE -->
-  <h2>4. Your Wallet</h2>
+  <!-- 5. WALLET -->
+  <h2>5. Your Wallet</h2>
   <div class="card">Wallet Balance: <b>$0.00</b><br><small>You can withdraw when you reach $5.00</small></div>
 
 </div>
@@ -100,6 +143,14 @@ function createAccount(){
   if(!name||!email){ alert("Please fill Name and Email."); return; }
   document.getElementById('accountMsg').innerHTML="<div class='success' style='display:block'>✅ Account Created for <b>"+name+"</b></div>";
 }
+function submitKYC(){
+  const fullName=document.getElementById('kycFullName').value.trim();
+  const idNum=document.getElementById('kycIdNumber').value.trim();
+  const front=document.getElementById('kycIdFront').files[0];
+  const selfie=document.getElementById('kycSelfie').files[0];
+  if(!fullName||!idNum||!front||!selfie){ alert("Please complete all KYC fields: Full Name, ID Number, ID Front, and Selfie."); return; }
+  document.getElementById('kycMsg').innerHTML="<div class='success' style='display:block'>✅ KYC Submitted. We are verifying your ID.</div>";
+}
 function uploadSong(){
   const title=document.getElementById('songTitle').value.trim();
   if(!title){ alert("Please enter song title."); return; }
@@ -107,9 +158,8 @@ function uploadSong(){
 }
 function submitCopyright(){
   const proof=document.getElementById('proofFile').files[0];
-  const idFile=document.getElementById('idFile').files[0];
   const checked=document.getElementById('declareCheck').checked;
-  if(!proof||!idFile){ alert("Please upload proof file and ID."); return; }
+  if(!proof){ alert("Please upload proof file."); return; }
   if(!checked){ alert("Please tick the declaration box."); return; }
   document.getElementById('successBox').style.display="block";
   document.getElementById('submitBtn').disabled=true;
@@ -118,4 +168,3 @@ function submitCopyright(){
 </script>
 </body>
 </html>
-sx
