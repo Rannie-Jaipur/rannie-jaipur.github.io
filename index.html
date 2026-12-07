@@ -1,188 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DiamondPlay - Artist Account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiamondPlay Music</title>
 <style>
-  *{box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#0057FF;color:#000;margin:0;padding:20px}
-  .container{max-width:520px;margin:auto;background:#ffffff;padding:22px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
-  h1{color:#0057FF;text-align:center;margin:0}
-  p.sub{text-align:center;color:#555;margin-top:5px}
-  h2{color:#0057FF;margin-top:30px;border-bottom:2px solid #0057FF;padding-bottom:5px}
-  label{display:block;margin:12px 0 5px;font-weight:bold}
-  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;background:#f5f8ff;color:#000}
-  button{width:100%;padding:14px;margin-top:18px;background:#0057FF;color:#fff;font-weight:bold;border:none;border-radius:12px;font-size:16px;cursor:pointer}
-  .card{background:#eef3ff;padding:14px;border-radius:12px;margin-top:12px}
-  .kyc-box{background:#fff3cd;border:2px solid #ffaa00;padding:16px;border-radius:12px;margin-top:12px}
-  .proof-box{background:#eef3ff;border:1px solid #0057FF;padding:14px;border-radius:12px;margin-top:12px}
-  .warning{background:#ffe8e8;border:1px solid #ff5252;padding:14px;border-radius:12px;margin-top:12px}
-  .success{background:#e6ffe9;border:1px solid #00a651;padding:14px;border-radius:12px;margin-top:12px;display:none}
-  small{color:#666}
-  hr{border:none;border-top:1px solid #ddd;margin:25px 0}
-</style>
-</head>
-<body>
-<div class="container">
-  <h1>💎 DiamondPlay</h1>
-  <p class="sub">Artist Account - KYC Only Once</p>
-
-  <div class="card" style="text-align:center">
-    <b>HOW IT WORKS:</b><br>
-    <small>1st Time: Create Account + KYC (Once) <br> 2nd Time and After: Just Login + Upload Song. No KYC again.</small>
-  </div>
-
-  <!-- LOGIN / CREATE ACCOUNT -->
-  <h2>1. Create Account / Login</h2>
-  <label>Artist / Stage Name</label>
-  <input id="artistName" placeholder="e.g. John Music" />
-  <label>Email</label>
-  <input id="email" type="email" placeholder="you@email.com" />
-  <label>Password</label>
-  <input id="password" type="password" placeholder="Create password / Enter password to login" />
-  <label>Phone Number</label>
-  <input id="phone" placeholder="+234..." />
-  <label>Country</label>
-  <select id="country"></select>
-  <button onclick="createAccount()">Create Account / Login</button>
-  <div id="accountMsg"></div>
-  <div id="kycStatus"></div>
-
-  <hr>
-
-  <!-- 2. KYC - ONLY FIRST TIME -->
-  <div id="kycSection">
-    <h2>2. KYC Verification - ONLY FIRST TIME, NOT EVERY TIME</h2>
-    <div class="kyc-box"><b>🔒 KYC - Know Your Customer</b><br><small>You do this only ONCE. After you are verified, you will never do KYC again. Next time you just login and upload song.</small></div>
-    <label>Full Real Name (As On Your ID)</label>
-    <input id="kycFullName" placeholder="Your real full name" />
-    <label>Date of Birth</label>
-    <input id="kycDob" type="date" />
-    <label>ID Type</label>
-    <select id="kycIdType"><option>National ID Card</option><option>Passport</option><option>Driver's License</option><option>Voter's Card</option></select>
-    <label>ID Number</label>
-    <input id="kycIdNumber" placeholder="Enter ID number" />
-    <label>Upload Front of Government ID</label>
-    <input id="kycIdFront" type="file" accept="image/*" />
-    <label>Upload Back of Government ID</label>
-    <input id="kycIdBack" type="file" accept="image/*" />
-    <label>Upload Selfie Holding Your ID</label>
-    <input id="kycSelfie" type="file" accept="image/*" />
-    <label>Home Address</label>
-    <input id="kycAddress" placeholder="Your home address" />
-    <label>Bank Account Name</label>
-    <input id="bankName" placeholder="Your bank account name" />
-    <label>Bank Account Number</label>
-    <input id="bankNumber" placeholder="Account number" />
-    <label>Bank Name</label>
-    <input id="bankBankName" placeholder="e.g. GTBank, Access Bank" />
-    <button onclick="submitKYC()">Submit KYC For Verification - Once Only</button>
-    <div id="kycMsg"></div>
-    <hr>
-  </div>
-
-  <!-- 3. UPLOAD SONG - EVERY TIME -->
-  <h2>3. Upload Song - Every Time You Have New Song</h2>
-  <p><small>After KYC is done, this is all you do next time. Just upload song, no KYC.</small></p>
-  <label>Song Title</label>
-  <input id="songTitle" placeholder="Song title" />
-  <label>Upload Audio File (MP3 / WAV)</label>
-  <input id="songFile" type="file" accept="audio/*" />
-  <label>Upload Cover Art</label>
-  <input id="coverFile" type="file" accept="image/*" />
-  <label>Price</label>
-  <input value="$1.50 - Fixed" disabled />
-  <small>Artist gets $1.00, DiamondPlay gets $0.50. Payment goes straight to your bank, we do not hold your money.</small>
-  <button onclick="uploadSong()">Save Song</button>
-
-  <hr>
-
-  <!-- 4. COPYRIGHT PROOF -->
-  <h2>4. Copyright Proof - For Each New Song</h2>
-  <p>For each new song, upload proof for THAT song only. Not KYC again.</p>
-
-  <div class="proof-box">
-    <label>1. Studio Receipt Upload</label>
-    <input id="studioReceipt" type="file" accept="image/*,.pdf" />
-  </div>
-  <div class="proof-box">
-    <label>2. Video of You Recording The Song</label>
-    <input id="studioVideo" type="file" accept="video/*" />
-  </div>
-  <div class="proof-box">
-    <label>3. Producer Name</label>
-    <input id="producerName" placeholder="Enter producer full name" />
-  </div>
-  <div class="proof-box">
-    <label>4. Producer Voice Recording</label>
-    <input id="producerVoice" type="file" accept="audio/*" />
-    <small>Producer says: "My name is [Producer Name], I produced this song for [Artist Name]."</small>
-  </div>
-
-  <div class="warning"><b>WARNING:</b><br>If you upload another person's music, we will remove the song, block your account, and report you with your ID.</div>
-  <div class="card">
-    <label><input type="checkbox" id="declareCheck" style="width:auto"> I DECLARE: This music is my own. I did not steal it. If it is stolen music, block my account.</label>
-  </div>
-  <button id="submitBtn" onclick="submitCopyright()">Submit For Review</button>
-  <div id="successBox" class="success"><b>✅ Submitted Successfully!</b><br>Your song is under review.</div>
-
+*{box-sizing:border-box}
+body{font-family:Arial;background:#000;color:white;margin:0;padding:0}
+.phone{max-width:420px;margin:0 auto;background:#0a0a0a;min-height:100vh;padding:0 12px 110px}
+.top{text-align:center;padding:18px 10px 5px}
+.diamond{font-size:55px}
+.logo{font-size:22px;font-weight:900;color:#ffd700}
+.sub{color:#aaa;font-size:11px;letter-spacing:2px}
+.home{background:linear-gradient(135deg,#1a0a2e,#000);border:1px solid #ffd700;border-radius:15px;padding:15px;margin:12px 0;text-align:center}
+.home h2{margin:5px 0;color:#ffd700;font-size:18px}
+.home p{font-size:13px;color:#ccc;margin:5px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+.chips button{background:#222;color:white;border:1px solid #444;padding:7px 12px;border-radius:20px;font-size:12px;white-space:nowrap}
+.chips button.active{background:#ffd700;color:black;font-weight:900}
+.search{margin:12px 0;background:#1a1a1a;border-radius:20px;padding:6px 10px;display:flex;gap:6px;border:1px solid #333}
+.search input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:white}
+.search button{background:#ffd700;color:black;font-weight:900;border:none;padding:7px 12px;border-radius:15px;font-size:13px}
+.section h2{color:#ffd700;margin:10px 0 6px;font-size:15px}
+<div class="login-bg" id="loginScreen">
+<div class="login-box">
+<div style="font-size:60px">💎</div>
+<div style="font-size:22px;font-weight:900;color:#ffd700">DIAMONDPLAY MUSIC</div>
+<p style="color:#aaa;font-size:12px">Login is optional - you can skip</p>
+<button class="login-btn" style="background:white;color:black" onclick="loginWith('Google')">🔴 Continue with Gmail / Google</button>
+<button class="login-btn" style="background:black;color:white;border:1px solid white" onclick="loginWith('Apple')">🍎 Continue with Apple</button>
+<button class="login-btn" style="background:#1e3cff;color:white" onclick="loginWith('Google')">🔍 Continue with Google Account</button>
+<button class="login-btn" style="background:transparent;color:#ffd700;border:1px solid #ffd700" onclick="skipLogin()">Skip - Continue as Guest →</button>
+<p id="loginMsg" style="color:#00ff00;font-size:13px"></p>
 </div>
+</div>
+<div class="phone">
+<div class="top"><div class="diamond">💎</div><div class="logo">DIAMONDPLAY MUSIC</div><div class="sub">⭐ SHINE LIKE A DIAMOND ⭐</div></div>
+<div class="home" id="homeSection">
+<h2 id="welcomeText">👋 Welcome, Guest!</h2>
+<p>Discover hot songs. Buy $1.50. Play offline forever.</p>
+<div style="background:#ffd700;color:black;padding:8px;border-radius:10px;font-weight:900;font-size:13px">🔥 TRENDING NOW: Love In Lagos - 2,450 downloads</div>
+<div class="chips"><button class="active">🏠 Home</button><button>🔥 Trending</button><button>🆕 New Releases</button><button>⭐ Top Artists</button><button>⬇️ My Downloads</button></div>
+</div>
+<div class="notif" id="notif">🔔 Your artist just dropped a new song!</div>
+<div class="search"><input id="searchInput" placeholder="🔍 Search songs, artist..." onkeyup="searchSongs()"><button onclick="searchSongs()">Search</button></div>
+<div class="section"><h2>👤 Follow Artists</h2>
+<div class="artist"><img src="https://via.placeholder.com/45/000/ffd700?text=JM"><div class="info"><b>John Music</b><br><span>12,400 followers</span></div><button class="btn follow" onclick="followArtist(this,'John Music')">+ Follow</button></div>
+<div class="artist"><img src="https://via.placeholder.com/45/ff0066/fff?text=AB"><div class="info"><b>Ada Beats</b><br><span>8,900 followers</span></div><button class="btn follow" onclick="followArtist(this,'Ada Beats')">+ Follow</button></div>
+</div>
+<div class="section"><h2>💎 Music - Small List</h2>
+<p id="noResult" style="display:none;color:#ff5555;font-size:13px">No song found</p>
+<div id="songList">
+<div class="song" data-name="love in lagos john music"><img src="https://via.placeholder.com/50/000/ffd700?text=💎"><div class="info"><b>Love In Lagos</b><span>John Music</span><span class="count">📥 2,450 people downloaded</span></div><button class="icon-btn" onclick="playSong('Love In Lagos','https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3')">▶️</button><button class="btn gold" onclick="openPay(this,'Love In Lagos')">$1.50</button></div>
+<div class="song" data-name="love story ada beats"><img src="https://via.placeholder.com/50/1a0a2e/ffd700?text=💎"><div class="info"><b>Love Story</b><span>Ada Beats</span><span class="count">📥 1,890 people downloaded</span></div><button class="icon-btn" onclick="playSong('Love Story','https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3')">▶️</button><button class="btn gold" onclick="openPay(this,'Love Story')">$1.50</button></div>
+<div class="song" data-name="love again king t"><img src="https://via.placeholder.com/50/000/00e5ff?text=💎"><div class="info"><b>Love Again</b><span>King T</span><span class="count">📥 1,540 people downloaded</span></div><button class="icon-btn" onclick="playSong('Love Again','https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3')">▶️</button><button class="btn gold" onclick="openPay(this,'Love Again')">$1.50</button></div>
+<div class="song" data-name="baby born baby bucky raw"><img src="https://via.placeholder.com/50/ff0000/fff?text=BBB"><div class="info"><b>Baby Born Baby</b><span>Bucky Raw</span><span class="count">📥 3,100 people downloaded</span></div><button class="icon-btn" onclick="playSong('Baby Born Baby','https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3')">▶️</button><button class="btn gold" onclick="openPay(this,'Baby Born Baby')">$1.50</button></div>
+</div>
+</div>
+</div>
+<div class="pay-bg" id="payBg"><div class="pay-box"><h2 style="margin:0;color:#ffd700;font-size:18px">💎 Secure Payment</h2><p id="payTitle" style="font-size:13px">Buying: Love In Lagos - $1.50</p><input id="cardNum" placeholder="Card Number" maxlength="19"><input id="cardName" placeholder="Name on Card"><input id="cardExp" placeholder="Expiry MM/YY"><input id="cardCvv" placeholder="CVV 123" maxlength="3"><input id="cardEmail" placeholder="Email"><button onclick="payNow()" style="width:100%;padding:12px;background:#ffd700;border:none;border-radius:10px;font-weight:900" id="payBtn">Pay $1.50 Securely 💎</button><button onclick="closePay()" style="width:100%;padding:9px;background:#333;color:white;border:none;border-radius:10px;margin-top:6px">Cancel</button><p id="payMsg" style="color:#00ff00;text-align:center"></p></div></div>
+<div class="player" id="player"><div style="flex:1"><b id="nowPlaying" style="font-size:13px">Playing...</b><br><span style="font-size:11px;color:#aaa">30s Preview</span></div><button class="btn" onclick="togglePlay()" id="playBtn">⏸</button><audio id="audio" style="display:none"></audio></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-const countries = [
-  "United States","United Kingdom","Canada","Australia","France","Germany","Netherlands","Brazil","Jamaica","India","United Arab Emirates","Spain","Italy","Portugal","China","Japan","South Korea","Mexico","Turkey",
-  "Algeria","Angola","Benin","Botswana","Burkina Faso","Burundi","Cabo Verde","Cameroon","Central African Republic","Chad","Comoros","Congo","Democratic Republic of Congo","Djibouti","Egypt","Equatorial Guinea","Eritrea","Eswatini","Ethiopia","Gabon","Gambia","Ghana","Guinea","Guinea-Bissau","Ivory Coast","Kenya","Lesotho","Liberia","Libya","Madagascar","Malawi","Mali","Mauritania","Mauritius","Morocco","Mozambique","Namibia","Niger","Nigeria","Rwanda","Sao Tome and Principe","Senegal","Seychelles","Sierra Leone","Somalia","South Africa","South Sudan","Sudan","Tanzania","Togo","Tunisia","Uganda","Zambia","Zimbabwe"
-];
-const countrySelect = document.getElementById('country');
-countries.forEach(c => { const opt=document.createElement('option'); opt.value=c; opt.textContent=c; countrySelect.appendChild(opt); });
-countrySelect.value="Nigeria";
-
-// Check if KYC already done before - if yes, hide KYC section
-if(localStorage.getItem('dp_kyc_done') === 'yes'){
-  document.getElementById('kycSection').style.display = 'none';
-  document.getElementById('kycStatus').innerHTML = "<div class='success' style='display:block'>✅ KYC Already Verified. You do NOT need KYC again. Just upload song.</div>";
-}
-
-function createAccount(){
-  const name=document.getElementById('artistName').value.trim();
-  const email=document.getElementById('email').value.trim();
-  if(!name||!email){ alert("Please fill Name and Email."); return; }
-  document.getElementById('accountMsg').innerHTML="<div class='success' style='display:block'>✅ Welcome back <b>"+name+"</b>. Your account is ready.</div>";
-  // If KYC already done, jump straight to Upload Song
-  if(localStorage.getItem('dp_kyc_done') === 'yes'){
-    document.getElementById('songTitle').scrollIntoView({behavior:'smooth'});
+const firebaseConfig = {
+  apiKey: "AIzaSyA-d9j4MYRY8Zxv2uLeLWheBQzZFN_kQ",
+  authDomain: "diamondplay-63554.firebaseapp.com",
+  projectId: "diamondplay-63554",
+  storageBucket: "diamondplay-63554.firebasestorage.app",
+  messagingSenderId: "781739008714",
+  appId: "1:781739008714:web:109a7266020a24c9e04a33",
+  measurementId: "G-5FM2H0FFH9"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+let audio=document.getElementById('audio');let player=document.getElementById('player');let currentBtn=null;let currentTitle='';
+async function loginWith(t){
+  document.getElementById('loginMsg').innerText='Connecting to '+t+'...';
+  try{
+    if(t==='Apple'){
+      const provider = new firebase.auth.OAuthProvider('apple.com');
+      const result = await auth.signInWithPopup(provider);
+      showWelcome(result.user);
+    } else {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      const result = await auth.signInWithPopup(provider);
+      showWelcome(result.user);
+    }
+  }catch(e){
+    document.getElementById('loginMsg').innerText='Login failed: '+e.message;
+    alert('Login failed: '+e.message);
   }
 }
-function submitKYC(){
-  const fullName=document.getElementById('kycFullName').value.trim();
-  const idNum=document.getElementById('kycIdNumber').value.trim();
-  const front=document.getElementById('kycIdFront').files[0];
-  const selfie=document.getElementById('kycSelfie').files[0];
-  if(!fullName||!idNum||!front||!selfie){ alert("Please complete KYC: Full Name, ID Number, ID Front, and Selfie."); return; }
-  localStorage.setItem('dp_kyc_done','yes');
-  document.getElementById('kycMsg').innerHTML="<div class='success' style='display:block'>✅ KYC Submitted. You will NEVER do KYC again. Next time just Login + Upload Song.</div>";
+function showWelcome(user){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('welcomeText').innerText='👋 Welcome, '+(user.displayName || user.email)+'!';
 }
-function uploadSong(){
-  const title=document.getElementById('songTitle').value.trim();
-  if(!title){ alert("Please enter song title."); return; }
-  alert("Song Saved: "+title);
-}
-function submitCopyright(){
-  const receipt=document.getElementById('studioReceipt').files[0];
-  const video=document.getElementById('studioVideo').files[0];
-  const producerName=document.getElementById('producerName').value.trim();
-  const producerVoice=document.getElementById('producerVoice').files[0];
-  const checked=document.getElementById('declareCheck').checked;
-  if(!receipt){ alert("Please upload Studio Receipt."); return; }
-  if(!video){ alert("Please upload Video of You Recording The Song."); return; }
-  if(!producerName){ alert("Please enter Producer Name."); return; }
-  if(!producerVoice){ alert("Please upload Producer Voice Recording."); return; }
-  if(!checked){ alert("Please tick the declaration box."); return; }
-  document.getElementById('successBox').style.display="block";
-  document.getElementById('submitBtn').disabled=true;
-  document.getElementById('submitBtn').innerText="Submitted - Under Review";
-}
+function skipLogin(){document.getElementById('loginScreen').style.display='none';document.getElementById('welcomeText').innerText='👋 Welcome, Guest!';}
+auth.onAuthStateChanged((user)=>{ if(user){ showWelcome(user); } });
+function playSong(t,u){document.getElementById('nowPlaying').innerText=t;player.style.display='flex';audio.src=u;audio.play();setTimeout(()=>{audio.pause();alert('Preview ended - Pay $1.50');},30000);}
+function togglePlay(){if(audio.paused){audio.play();document.getElementById('playBtn').innerText='⏸'}else{audio.pause();document.getElementById('playBtn').innerText='▶️'}}
+function searchSongs(){let q=document.getElementById('searchInput').value.toLowerCase();let songs=document.querySelectorAll('.song');let found=0;songs.forEach(s=>{if(s.dataset.name.includes(q)){s.style.display='flex';found++}else{s.style.display='none'}});document.getElementById('noResult').style.display=found==0?'block':'none';}
+function followArtist(btn,name){if(!btn.innerText.includes('Following')){btn.innerText='✅ Following';btn.classList.remove('follow');btn.classList.add('following');document.getElementById('notif').style.display='block';document.getElementById('notif').innerText='🔔 You now follow '+name;setTimeout(()=>{document.getElementById('notif').style.display='none'},3000);}else{btn.innerText='+ Follow';btn.classList.add('follow');btn.classList.remove('following');}}
+function openPay(btn,title){currentBtn=btn;currentTitle=title;document.getElementById('payTitle').innerText='Buying: '+title+' - $1.50';document.getElementById('payMsg').innerText='';document.getElementById('payBg').style.display='flex';}
+function closePay(){document.getElementById('payBg').style.display='none';}
+function payNow(){let n=document.getElementById('cardNum').value;if(n.length<12){alert('Fill card');return;}document.getElementById('payBtn').innerText='Processing...';setTimeout(()=>{alert('✅ You bought '+currentTitle);currentBtn.innerText='⬇️ Download';document.getElementById('payBtn').innerText='Pay $1.50 Securely 💎';closePay();},1200);}
 </script>
 </body>
 </html>
